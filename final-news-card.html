@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>News Card • Final Fixed Export</title>
+  <style>
+    :root {
+      --brand: #ffffff;
+      --ink: #ffffff;
+      --gradient: radial-gradient(#3e4646, #0f3335 40%, #061a1c, #061a1c);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Noto Sans Bengali", Arial, sans-serif;
+      background: #061a1c;
+      color: var(--ink);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      padding: 24px;
+      min-height: 100vh;
+      gap: 24px;
+    }
+
+    /* CARD */
+    .news-card {
+      width: 500px;
+      background-image: var(--gradient);
+      border-radius: 12px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+      padding: 30px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      text-align: center;
+    }
+
+    .header {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 20px;
+      font-weight: 700;
+      border: 2px solid var(--brand);
+      color: var(--brand);
+      padding: 5px 10px;
+      line-height: 1;
+      border-radius: 8px;
+    }
+
+    .date {
+      font-size: 14px;
+      color: var(--ink);
+    }
+
+    .image-box {
+      width: 100%;
+      aspect-ratio: 5 / 3;
+      border: 2px solid var(--brand);
+      border-radius: 12px;
+      overflow: hidden;
+      background: #1b2a2c;
+    }
+
+    .image-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .headline {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--brand);
+      line-height: 1.4;
+    }
+
+    .footer {
+      font-size: 14px;
+      color: var(--ink);
+    }
+
+    /* CONTROLS */
+    .controls {
+      width: 100%;
+      max-width: 500px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      backdrop-filter: blur(8px);
+    }
+
+    .controls label {
+      font-size: 13px;
+      color: #d1d5db;
+    }
+
+    .controls input,
+    .controls textarea,
+    .controls select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: #0d1c1f;
+      color: #f9fafb;
+      outline: none;
+      font-size: 14px;
+    }
+
+    .controls textarea {
+      resize: vertical;
+      min-height: 60px;
+    }
+
+    .date-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .controls button {
+      background: var(--brand);
+      color: #061a1c;
+      font-weight: 700;
+      border: none;
+      border-radius: 8px;
+      padding: 12px 14px;
+      cursor: pointer;
+      font-size: 15px;
+      transition: background 0.2s ease;
+    }
+
+    .controls button:hover {
+      background: #c7ecee;
+    }
+    
+
+    @media (max-width: 600px) {
+      .news-card,
+      .controls {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- CARD -->
+  <div class="news-card" id="card">
+    <div class="header">
+      <div class="logo" id="logo">NEWS</div>
+      <div class="date" id="dateOut">—</div>
+    </div>
+
+    <div class="image-box">
+      <img id="cardImg" crossorigin="anonymous"
+        src="https://media.prothomalo.com/prothomalo-bangla%2F2025-09-17%2Fjloefmkl%2F164358-01-02.jpg"
+        alt="News image">
+    </div>
+
+    <div class="headline" id="headline">
+      ভারী বর্ষণ ও পাহাড়ি ঢলে কক্সবাজারে লাখো মানুষ পানিবন্দী
+    </div>
+
+    <div class="footer" id="footerText">«« বিস্তারিত কমেন্টে »»</div>
+  </div>
+
+  <!-- CONTROLS -->
+  <div class="controls">
+    <label>লোগো</label>
+    <input id="logoInput" type="text" value="NEWS">
+
+    <label>শিরোনাম</label>
+    <textarea id="headlineInput">ভারী বর্ষণ ও পাহাড়ি ঢলে কক্সবাজারে লাখো মানুষ পানিবন্দী</textarea>
+
+    <label>ফুটার টেক্সট</label>
+    <input id="footerInput" type="text" value="«« বিস্তারিত কমেন্টে »»">
+
+    <label>তারিখের ভাষা</label>
+    <select id="dateLang">
+      <option value="bn" selected>বাংলা</option>
+      <option value="en">ইংরেজি</option>
+    </select>
+
+    <label>তারিখ নির্বাচন</label>
+    <div class="date-row">
+      <input id="dateInput" type="date">
+      <label><input id="useToday" type="checkbox" checked> আজকের তারিখ ব্যবহার করুন</label>
+    </div>
+
+    <label>ইমেজ URL</label>
+    <input id="imgUrl" type="url" placeholder="https://example.com/your-image.jpg">
+
+    <label>অথবা ফাইল আপলোড</label>
+    <input id="imgFile" type="file" accept="image/*">
+
+    <label>রেডিয়াল গ্রেডিয়েন্ট</label>
+    <textarea id="gradientInput">radial-gradient(#3e4646, #0f3335 40%, #061a1c, #061a1c)</textarea>
+
+    <button id="downloadCard">⬇️ Download Card</button>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <script>
+    const logoEl = document.getElementById('logo');
+    const headlineEl = document.getElementById('headline');
+    const footerEl = document.getElementById('footerText');
+    const imgEl = document.getElementById('cardImg');
+    const dateOut = document.getElementById('dateOut');
+
+    const logoInput = document.getElementById('logoInput');
+    const headlineInput = document.getElementById('headlineInput');
+    const footerInput = document.getElementById('footerInput');
+    const imgUrl = document.getElementById('imgUrl');
+    const imgFile = document.getElementById('imgFile');
+    const gradientInput = document.getElementById('gradientInput');
+    const dateLang = document.getElementById('dateLang');
+    const dateInput = document.getElementById('dateInput');
+    const useToday = document.getElementById('useToday');
+    const downloadBtn = document.getElementById('downloadCard');
+
+    const bnMonths = ["জানুয়ারি","ফেব্রুয়ারি","মার্চ","এপ্রিল","মে","জুন","জুলাই","আগস্ট","সেপ্টেম্বর","অক্টোবর","নভেম্বর","ডিসেম্বর"];
+    const bnDigits = {0:"০",1:"১",2:"২",3:"৩",4:"৪",5:"৫",6:"৬",7:"৭",8:"৮",9:"৯"};
+    const toBnNum = n => n.toString().split("").map(ch => bnDigits[ch] ?? ch).join("");
+
+    function fmtEN(d) {
+      const month = d.toLocaleString('en-GB', { month: 'long' });
+      return `${d.getDate()} ${month}, ${d.getFullYear()}`;
+    }
+    function fmtBN(d) {
+      return `${toBnNum(d.getDate())} ${bnMonths[d.getMonth()]}, ${toBnNum(d.getFullYear())}`;
+    }
+
+    function getDate() {
+      if (useToday.checked || !dateInput.value) return new Date();
+      const d = new Date(dateInput.value);
+      return isNaN(d) ? new Date() : d;
+    }
+
+    function renderDate() {
+      const d = getDate();
+      dateOut.textContent = dateLang.value === "bn" ? fmtBN(d) : fmtEN(d);
+    }
+    renderDate();
+
+    // Bindings
+    logoInput.addEventListener("input", () => logoEl.textContent = logoInput.value);
+    headlineInput.addEventListener("input", () => headlineEl.textContent = headlineInput.value);
+    footerInput.addEventListener("input", () => footerEl.textContent = footerInput.value);
+
+    dateLang.addEventListener("change", renderDate);
+    useToday.addEventListener("change", () => {
+      dateInput.disabled = useToday.checked;
+      renderDate();
+    });
+    dateInput.addEventListener("input", renderDate);
+
+    imgUrl.addEventListener("input", () => {
+      const url = imgUrl.value.trim();
+      if (!url) return;
+      imgEl.crossOrigin = "anonymous";
+      imgEl.src = url;
+    });
+
+    imgFile.addEventListener("change", e => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => imgEl.src = ev.target.result;
+      reader.readAsDataURL(file);
+    });
+
+    gradientInput.addEventListener("input", () => {
+      document.documentElement.style.setProperty("--gradient", gradientInput.value);
+    });
+
+    // ✅ Final Fixed PNG Download (no dark export)
+    function waitForImageLoad(image){
+      return new Promise((res)=>{
+        if(image.complete && image.naturalWidth) return res();
+        const onLoad = ()=>{ image.removeEventListener('load', onLoad); res(); };
+        image.addEventListener('load', onLoad);
+      });
+    }
+
+    document.getElementById('downloadCard').addEventListener('click', async()=>{
+      const btn = document.getElementById('downloadCard');
+      btn.textContent = "Processing...";
+      btn.disabled = true;
+
+      await waitForImageLoad(imgEl);
+
+      html2canvas(document.getElementById('card'), {
+        scale: 2,
+        useCORS: true,
+        backgroundColor: "#061a1c", // ✅ Prevent dark/black export
+        allowTaint: true
+      }).then(canvas=>{
+        const a=document.createElement('a');
+        a.download='news-card.png';
+        a.href=canvas.toDataURL('image/png');
+        a.click();
+        btn.textContent = "⬇️ Done";
+        btn.disabled = false;
+      });
+    });
+  </script>
+</body>
+</html>
